@@ -1,0 +1,111 @@
+/* CSS để ẩn thanh cuộn cho TextArea trong MindMap */
+.no-scrollbar .scroll-bar:vertical,
+.no-scrollbar .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+.no-scrollbar .scroll-bar:vertical .thumb,
+.no-scrollbar .scroll-bar:horizontal .thumb {
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+.no-scrollbar .scroll-bar:vertical .track,
+.no-scrollbar .scroll-bar:horizontal .track {
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+.no-scrollbar .scroll-bar:vertical .increment-button,
+.no-scrollbar .scroll-bar:vertical .decrement-button,
+.no-scrollbar .scroll-bar:horizontal .increment-button,
+.no-scrollbar .scroll-bar:horizontal .decrement-button {
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+/* Ẩn thanh cuộn cho tất cả TextArea trong MindMap */
+.text-area .scroll-bar:vertical,
+.text-area .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+.text-area .scroll-bar:vertical .thumb,
+.text-area .scroll-bar:horizontal .thumb {
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+.text-area .scroll-bar:vertical .track,
+.text-area .scroll-bar:horizontal .track {
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+.text-area .scroll-bar:vertical .increment-button,
+.text-area .scroll-bar:vertical .decrement-button,
+.text-area .scroll-bar:horizontal .increment-button,
+.text-area .scroll-bar:horizontal .decrement-button {
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+/* CSS mạnh hơn để ẩn thanh cuộn */
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-opacity: 0;
+    -fx-visible: false;
+}
+
+/* Ẩn nền content bên trong TextArea (vùng viewport) */
+.text-area .content {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+/* Đảm bảo khi focus cũng không phủ lớp nền từ Modena */
+.text-area:focused .content {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+/* Một số skin đặt nền lên .viewport của ScrollPane bên trong TextArea */
+.text-area .viewport,
+.text-area:focused .viewport {
+    -fx-background-color: transparent;
+}

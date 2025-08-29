@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/8.0.202" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="controllers.MindMapController" spacing="10">
+    
+    <!-- Header with Back Button -->
+    <HBox alignment="CENTER_LEFT" spacing="10" styleClass="mindmap-header">
+        <padding>
+            <Insets top="10" right="20" bottom="10" left="20"/>
+        </padding>
+        
+        <Button text="✕ Đóng" styleClass="close-button" onAction="#backToMain"/>
+        
+        <VBox spacing="2" HBox.hgrow="ALWAYS">
+            <Label text="Mind Map" styleClass="page-title"/>
+            <Label text="Sơ đồ tư duy dự án" styleClass="page-subtitle"/>
+        </VBox>
+        
+        <Button text="+ Thêm Node" styleClass="add-button" onAction="#addMindMapNode"/>
+    </HBox>
+    
+    <!-- Mind Map Content -->
+    <ScrollPane fx:id="mindMapScrollPane" fitToHeight="true" fitToWidth="true" 
+                pannable="true" hbarPolicy="ALWAYS" vbarPolicy="ALWAYS" 
+                VBox.vgrow="ALWAYS" styleClass="mindmap-scroll-pane"/>
+    
+</VBox>

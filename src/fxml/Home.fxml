@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="main-container"
+	xmlns="http://javafx.com/javafx/8.0.202"
+	xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="controllers.HomeController"
+	stylesheets="@../application/home.css">
+
+	<!-- Main Content Area -->
+	<center>
+		<ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" pannable="true">
+			<content>
+				<VBox spacing="20" styleClass="main-content">
+					<padding>
+						<Insets bottom="30" left="30" right="30" top="30" />
+					</padding>
+					
+					<!-- Header -->
+					<HBox alignment="CENTER_LEFT" spacing="10"
+						style="-fx-alignment: center-left;">
+						<VBox spacing="5" HBox.hgrow="NEVER">
+							<Label styleClass="page-title" text="Trang chủ" />
+							<Label styleClass="page-subtitle" text="Độ ưu tiên công việc" />
+						</VBox>
+						
+						<Region HBox.hgrow="ALWAYS" />
+						
+						<!-- Search Bar and Filter Button Container -->
+						<HBox alignment="CENTER" spacing="10" HBox.hgrow="NEVER">
+							<!-- Search Bar -->
+							<HBox alignment="CENTER_LEFT" styleClass="search-container"
+								HBox.hgrow="NEVER">
+								<TextField promptText="Tìm kiếm công việc..."
+									styleClass="search-field" onAction="#searchTasks" />
+								<Label styleClass="search-icon" text="🔍" />
+							</HBox>
+							
+							<!-- Filter Button -->
+							<Button styleClass="filter-button" text="Lọc"
+								HBox.hgrow="NEVER" onAction="#filterTasks">
+								<graphic>
+									<Label styleClass="button-icon" text="🔽" />
+								</graphic>
+							</Button>
+						</HBox>
+						
+						<!-- Add Task Button -->
+						<Button styleClass="add-button" text="+ Thêm công việc"
+							HBox.hgrow="NEVER" onAction="#addNewTask" />
+					</HBox>
+					
+					<!-- Mind Map Button -->
+					<HBox alignment="CENTER" spacing="10">
+						<Button styleClass="mindmap-button" text="Mở Mind Map"
+							onAction="#openMindMap" />
+					</HBox>
+					
+					<!-- Task Priority Matrix -->
+					<GridPane hgap="20" styleClass="matrix-container" vgap="20">
+						<columnConstraints>
+							<ColumnConstraints hgrow="ALWAYS" minWidth="350"
+								percentWidth="50" prefWidth="350" />
+							<ColumnConstraints hgrow="ALWAYS" minWidth="350"
+								percentWidth="50" prefWidth="350" />
+						</columnConstraints>
+						<rowConstraints>
+							<RowConstraints minHeight="400" percentHeight="50"
+								prefHeight="400" vgrow="ALWAYS" />
+							<RowConstraints minHeight="400" percentHeight="50"
+								prefHeight="400" vgrow="ALWAYS" />
+						</rowConstraints>
+						
+						<!-- Top-Left: Important - Urgent -->
+						<VBox styleClass="matrix-quadrant, urgent-important"
+							GridPane.columnIndex="0" GridPane.rowIndex="0">
+							<padding>
+								<Insets bottom="20" left="20" right="20" top="20" />
+							</padding>
+							<Label styleClass="quadrant-title"
+								text="Quan trọng - Cấp thiết" />
+							<Label styleClass="task-count" text="2 công việc" />
+							
+							<!-- Task 1 -->
+							<VBox spacing="10" styleClass="task-card" onMouseClicked="#viewTaskDetail">
+								<HBox alignment="CENTER_LEFT" spacing="10">
+									<Label styleClass="task-title"
+										text="Sửa lỗi bảo mật hệ thống" />
+									<Region HBox.hgrow="ALWAYS" />
+									<Label styleClass="task-menu" text="⋯" />
+								</HBox>
+								<Label styleClass="task-description"
+									text="Khắc phục lỗ hổng bảo mật được phát hiện trong module đăng nhập"
+									wrapText="true" />
+								<HBox spacing="10">
+									<Label styleClass="status-tag, status-progress"
+										text="Đang thực hiện" />
+								</HBox>
+								<HBox alignment="CENTER_LEFT" spacing="10">
+									<Label styleClass="task-assignee" text="NVA Nguyễn Văn A" />
+									<Region HBox.hgrow="ALWAYS" />
+									<Label styleClass="task-due" text="📅 15/1/2025" />
+								</HBox>
+							</VBox>
+							
+							<!-- Task 2 -->
+							<VBox spacing="10" styleClass="task-card" onMouseClicked="#viewTaskDetail">
+								<HBox alignment="CENTER_LEFT" spacing="10">
+									<Label styleClass="task-title" text="Lập kế hoạch dự án Q2" />
+									<Region HBox.hgrow="ALWAYS" />
+									<Label styleClass="task-menu" text="⋯" />
+								</HBox>
+								<Label styleClass="task-description"
+									text="Xây dựng roadmap và phân bổ nguồn lực cho quý 2"
+									wrapText="true" />
+								<HBox spacing="10">
+									<Label styleClass="status-tag, status-not-started"
+										text="Chưa bắt đầu" />
+								</HBox>
+								<HBox alignment="CENTER_LEFT" spacing="10">
+									<Label styleClass="task-assignee" text="TTB Trần Thị B" />
+									<Region HBox.hgrow="ALWAYS" />
+									<Label styleClass="task-due" text="📅 30/1/2025" />
+								</HBox>
+							</VBox>
+						</VBox>
+						
+						<!-- Top-Right: Important - Not Urgent -->
+						<VBox styleClass="matrix-quadrant, important-not-urgent"
+							GridPane.columnIndex="1" GridPane.rowIndex="0">
+							<padding>
+								<Insets bottom="20" left="20" right="20" top="20" />
+							</padding>
+							<Label styleClass="quadrant-title"
+								text="Quan trọng - Không cấp thiết" />
+							<Label styleClass="task-count" text="0 công việc" />
+							<VBox alignment="CENTER" spacing="10"
+								styleClass="empty-quadrant">
+								<Label styleClass="empty-icon" text="☑" />
+								<Label styleClass="empty-text" text="Không có công việc nào" />
+							</VBox>
+						</VBox>
+						
+						<!-- Bottom-Left: Not Important - Urgent -->
+						<VBox styleClass="matrix-quadrant, not-important-urgent"
+							GridPane.columnIndex="0" GridPane.rowIndex="1">
+							<padding>
+								<Insets bottom="20" left="20" right="20" top="20" />
+							</padding>
+							<Label styleClass="quadrant-title"
+								text="Không quan trọng - Cấp thiết" />
+							<Label styleClass="task-count" text="1 công việc" />
+							
+							<!-- Task 1 -->
+							<VBox spacing="10" styleClass="task-card" onMouseClicked="#viewTaskDetail">
+								<HBox alignment="CENTER_LEFT" spacing="10">
+									<Label styleClass="task-title" text="Cập nhật tài liệu API" />
+									<Region HBox.hgrow="ALWAYS" />
+									<Label styleClass="task-menu" text="⋯" />
+								</HBox>
+								<Label styleClass="task-description"
+									text="Cập nhật tài liệu API cho phiên bản mới" wrapText="true" />
+								<HBox spacing="10">
+									<Label styleClass="status-tag, status-progress"
+										text="Đang thực hiện" />
+								</HBox>
+								<HBox alignment="CENTER_LEFT" spacing="10">
+									<Label styleClass="task-assignee" text="NVC Nguyễn Văn C" />
+									<Region HBox.hgrow="ALWAYS" />
+									<Label styleClass="task-due" text="📅 20/1/2025" />
+								</HBox>
+							</VBox>
+						</VBox>
+						
+						<!-- Bottom-Right: Not Important - Not Urgent -->
+						<VBox styleClass="matrix-quadrant, not-important-not-urgent"
+							GridPane.columnIndex="1" GridPane.rowIndex="1">
+							<padding>
+								<Insets bottom="20" left="20" right="20" top="20" />
+							</padding>
+							<Label styleClass="quadrant-title"
+								text="Không quan trọng - Không cấp thiết" />
+							<Label styleClass="task-count" text="0 công việc" />
+							<VBox alignment="CENTER" spacing="10"
+								styleClass="empty-quadrant">
+								<Label styleClass="empty-icon" text="☑" />
+								<Label styleClass="empty-text" text="Không có công việc nào" />
+							</VBox>
+						</VBox>
+					</GridPane>
+				</VBox>
+			</content>
+		</ScrollPane>
+	</center>
+</BorderPane>

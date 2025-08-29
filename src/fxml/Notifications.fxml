@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Node?>
+<?import javafx.scene.paint.Color?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.202" xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="notification-main" stylesheets="@../application/notifications.css">
+    <top>
+        <VBox styleClass="notification-header">
+            <Label text="Thông báo" styleClass="notification-title"/>
+            
+            <TabPane styleClass="notification-tabs">
+                <Tab text="Tất cả">
+                    <VBox styleClass="notification-list">
+                        <!-- Thông báo 1 -->
+                        <VBox styleClass="notification-item notification-unread">
+                            <HBox styleClass="notification-header-row">
+                                <Label text="1" styleClass="notification-badge"/>
+                                <Label text="Hệ thống" style="-fx-font-weight: bold;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="10:30 AM" styleClass="notification-time"/>
+                            </HBox>
+                            <Label text="Bạn có lịch họp lúc 14:00 chiều nay" styleClass="notification-message"/>
+                            <HBox styleClass="notification-actions">
+                                <Button text="Xem chi tiết" styleClass="notification-button primary"/>
+                                <Button text="Bỏ qua" styleClass="notification-button secondary"/>
+                            </HBox>
+                        </VBox>
+                        
+                        <!-- Thông báo 2 -->
+                        <VBox styleClass="notification-item">
+                            <HBox styleClass="notification-header-row">
+                                <Label text="2" styleClass="notification-badge"/>
+                                <Label text="Nhân sự" style="-fx-font-weight: bold;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="Hôm qua" styleClass="notification-time"/>
+                            </HBox>
+                            <Label text="Đơn xin nghỉ phép của bạn đã được phê duyệt" styleClass="notification-message"/>
+                            <HBox styleClass="notification-actions">
+                                <Button text="Xem chi tiết" styleClass="notification-button primary"/>
+                            </HBox>
+                        </VBox>
+                        
+                        <!-- Thông báo 3 -->
+                        <VBox styleClass="notification-item">
+                            <HBox styleClass="notification-header-row">
+                                <Label text="3" styleClass="notification-badge"/>
+                                <Label text="Dự án" style="-fx-font-weight: bold;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="Thứ 2" styleClass="notification-time"/>
+                            </HBox>
+                            <Label text="Cập nhật mới về dự án ABC đã được đăng tải" styleClass="notification-message"/>
+                            <HBox styleClass="notification-actions">
+                                <Button text="Xem chi tiết" styleClass="notification-button primary"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </Tab>
+                <Tab text="Chưa đọc">
+                    <VBox styleClass="notification-list">
+                        <!-- Thông báo chưa đọc -->
+                        <VBox styleClass="notification-item notification-unread">
+                            <HBox styleClass="notification-header-row">
+                                <Label text="1" styleClass="notification-badge"/>
+                                <Label text="Hệ thống" style="-fx-font-weight: bold;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="10:30 AM" styleClass="notification-time"/>
+                            </HBox>
+                            <Label text="Bạn có lịch họp lúc 14:00 chiều nay" styleClass="notification-message"/>
+                            <HBox styleClass="notification-actions">
+                                <Button text="Xem chi tiết" styleClass="notification-button primary"/>
+                                <Button text="Bỏ qua" styleClass="notification-button secondary"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </Tab>
+                <Tab text="Đã đọc">
+                    <VBox styleClass="notification-list">
+                        <!-- Thông báo đã đọc -->
+                        <VBox styleClass="notification-item">
+                            <HBox styleClass="notification-header-row">
+                                <Label text="2" styleClass="notification-badge"/>
+                                <Label text="Nhân sự" style="-fx-font-weight: bold;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="Hôm qua" styleClass="notification-time"/>
+                            </HBox>
+                            <Label text="Đơn xin nghỉ phép của bạn đã được phê duyệt" styleClass="notification-message"/>
+                            <HBox styleClass="notification-actions">
+                                <Button text="Xem chi tiết" styleClass="notification-button primary"/>
+                            </HBox>
+                        </VBox>
+                        
+                        <VBox styleClass="notification-item">
+                            <HBox styleClass="notification-header-row">
+                                <Label text="3" styleClass="notification-badge"/>
+                                <Label text="Dự án" style="-fx-font-weight: bold;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label text="Thứ 2" styleClass="notification-time"/>
+                            </HBox>
+                            <Label text="Cập nhật mới về dự án ABC đã được đăng tải" styleClass="notification-message"/>
+                            <HBox styleClass="notification-actions">
+                                <Button text="Xem chi tiết" styleClass="notification-button primary"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </Tab>
+            </TabPane>
+        </VBox>
+    </top>
+    
+    <center>
+        <VBox styleClass="empty-state" visible="false">
+            <Label text="📭" styleClass="empty-state-icon"/>
+            <Label text="Không có thông báo mới" styleClass="empty-state-text"/>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,169 @@
+/* Tasks Page Styles */
+
+/* Summary Cards */
+.summary-card {
+    -fx-background-color: #ffffff;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 0);
+    -fx-padding: 20;
+    -fx-min-width: 120;
+    -fx-min-height: 80;
+    -fx-border-width: 0;
+}
+
+.total-tasks {
+    -fx-background-color: #f0f8ff;
+}
+
+.not-started {
+    -fx-background-color: #fff8dc;
+}
+
+.in-progress {
+    -fx-background-color: #e6f3ff;
+}
+
+.completed {
+    -fx-background-color: #f0fff0;
+}
+
+.summary-number {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.summary-label {
+    -fx-font-size: 12px;
+}
+
+/* Summary Card Colors */
+.total-tasks .summary-number,
+.total-tasks .summary-label {
+    -fx-text-fill: #007bff;
+}
+
+.not-started .summary-number,
+.not-started .summary-label {
+    -fx-text-fill: #ffa500;
+}
+
+.in-progress .summary-number,
+.in-progress .summary-label {
+    -fx-text-fill: #007bff;
+}
+
+.completed .summary-number,
+.completed .summary-label {
+    -fx-text-fill: #28a745;
+}
+
+/* Section Title */
+.section-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-padding: 0 0 10 0;
+}
+
+/* Task List */
+.task-list {
+    -fx-spacing: 10;
+}
+
+.task-item {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e9ecef;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 3, 0, 0, 0);
+}
+
+.task-status-icon {
+    -fx-font-size: 18px;
+    -fx-text-fill: #666666;
+    -fx-padding: 0 10 0 0;
+}
+
+.task-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.task-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #666666;
+}
+
+.task-icon {
+    -fx-font-size: 14px;
+    -fx-text-fill: #666666;
+}
+
+.task-detail {
+    -fx-font-size: 11px;
+    -fx-text-fill: #666666;
+}
+
+/* Status Tags */
+.status-tag, .priority-tag {
+    -fx-padding: 4 8;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.status-progress {
+    -fx-background-color: #17a2b8;
+    -fx-text-fill: #ffffff;
+}
+
+.status-not-started {
+    -fx-background-color: #6c757d;
+    -fx-text-fill: #ffffff;
+}
+
+.status-completed {
+    -fx-background-color: #28a745;
+    -fx-text-fill: #ffffff;
+}
+
+.priority-high {
+    -fx-background-color: #dc3545;
+    -fx-text-fill: #ffffff;
+}
+
+.priority-medium {
+    -fx-background-color: #fd7e14;
+    -fx-text-fill: #ffffff;
+}
+
+/* Action Buttons */
+.action-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 5;
+    -fx-cursor: hand;
+}
+
+.action-button:hover {
+    -fx-background-color: #f0f0f0;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+
+.delete-button:hover {
+    -fx-background-color: #ffebee;
+}
+
+.action-icon {
+    -fx-font-size: 16px;
+    -fx-text-fill: #666666;
+}
+
+.delete-button .action-icon {
+    -fx-text-fill: #dc3545;
+}

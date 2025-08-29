@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="main-container"
+	stylesheets="@../application/tasks.css"
+	xmlns="http://javafx.com/javafx/8.0.202"
+	xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="controllers.TasksController">
+
+	<!-- Main Content Area -->
+	<center>
+		<VBox spacing="20" styleClass="main-content">
+			<padding>
+				<Insets bottom="30" left="30" right="30" top="30" />
+			</padding>
+
+			<!-- Header Controls -->
+			<HBox alignment="CENTER_LEFT" spacing="20">
+				<!-- Search Bar -->
+				<HBox spacing="10" styleClass="search-container">
+					<TextField promptText="Tìm kiếm công việc..."
+						styleClass="search-field" />
+					<Label styleClass="search-icon" text="🔍" />
+				</HBox>
+
+				<!-- Filter Dropdowns -->
+                <ComboBox promptText="Tất cả trạng thái" styleClass="filter-dropdown">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Quá hạn" />
+                            <String fx:value="Hoàn thành" />
+                            <String fx:value="Đang làm" />
+                            <String fx:value="Chưa bắt đầu" />
+                            <String fx:value="Chờ" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+                <ComboBox promptText="Tất cả mức độ" styleClass="filter-dropdown">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="quan trọng - cấp thiết" />
+                            <String fx:value="quan trọng - không cấp thiết" />
+                            <String fx:value="không quan trọng - cấp thiết" />
+                            <String fx:value="Không quan trọng và không cấp thiết" />
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+				<Region HBox.hgrow="ALWAYS" />
+
+				<!-- Sort Button -->
+				<Button styleClass="sort-button" text="Sắp xếp">
+					<graphic>
+						<Label styleClass="button-icon" text="↕" />
+					</graphic>
+				</Button>
+			</HBox>
+
+			<!-- Summary Cards -->
+			<HBox alignment="CENTER_LEFT" spacing="20">
+				<VBox alignment="CENTER" spacing="5"
+					styleClass="summary-card, total-tasks" HBox.hgrow="ALWAYS">
+					<Label styleClass="summary-number" text="4" />
+					<Label styleClass="summary-label" text="Tổng công việc" />
+				</VBox>
+				<VBox alignment="CENTER" spacing="5"
+					styleClass="summary-card, not-started" HBox.hgrow="ALWAYS">
+					<Label styleClass="summary-number" text="2" />
+					<Label styleClass="summary-label" text="Chưa bắt đầu" />
+				</VBox>
+				<VBox alignment="CENTER" spacing="5"
+					styleClass="summary-card, in-progress" HBox.hgrow="ALWAYS">
+					<Label styleClass="summary-number" text="1" />
+					<Label styleClass="summary-label" text="Đang thực hiện" />
+				</VBox>
+				<VBox alignment="CENTER" spacing="5"
+					styleClass="summary-card, completed" HBox.hgrow="ALWAYS">
+					<Label styleClass="summary-number" text="1" />
+					<Label styleClass="summary-label" text="Hoàn thành" />
+				</VBox>
+			</HBox>
+
+			<!-- Task List Title -->
+			<Label styleClass="section-title"
+				text="Danh sách công việc (4)" />
+
+			<!-- Task List -->
+			<VBox spacing="10" styleClass="task-list">
+				<!-- Task 1 -->
+				<HBox alignment="CENTER_LEFT" spacing="15"
+					styleClass="task-item">
+					<Label styleClass="task-status-icon" text="🕒" />
+					<VBox spacing="5" HBox.hgrow="ALWAYS">
+						<HBox alignment="CENTER_LEFT" spacing="10">
+							<Label styleClass="task-title"
+								text="Sửa lỗi bảo mật hệ thống" />
+							<Label styleClass="status-tag, status-progress"
+								text="Đang thực hiện" />
+						</HBox>
+						<Label styleClass="task-description"
+							text="Khắc phục lỗ hổng bảo mật được phát hiện trong module đăng nhập"
+							wrapText="true" />
+						<HBox spacing="20">
+							<HBox alignment="CENTER_LEFT" spacing="5">
+								<Label styleClass="task-icon" text="👤" />
+								<Label styleClass="task-detail" text="Nguyễn Văn A" />
+							</HBox>
+							<HBox alignment="CENTER_LEFT" spacing="5">
+								<Label styleClass="task-icon" text="🗓" />
+								<Label styleClass="task-detail" text="15/1/2025" />
+							</HBox>
+							<HBox alignment="CENTER_LEFT" spacing="5">
+							</HBox>
+							<HBox alignment="CENTER_LEFT" spacing="5">
+								<Label styleClass="task-icon" text="💬" />
+								<Label styleClass="task-detail" text="2 bình luận" />
+							</HBox>
+						</HBox>
+					</VBox>
+					<HBox alignment="CENTER_RIGHT" spacing="10">
+						<Button onAction="#viewTask" styleClass="action-button">
+							<graphic>
+								<Label styleClass="action-icon" text="👁" />
+							</graphic>
+						</Button>
+						<Button onAction="#editTask" styleClass="action-button">
+							<graphic>
+								<Label styleClass="action-icon" text="✏" />
+							</graphic>
+						</Button>
+						<Button onAction="#deleteTask"
+							styleClass="action-button, delete-button">
+							<graphic>
+								<Label styleClass="action-icon" text="🗑" />
+							</graphic>
+						</Button>
+					</HBox>
+				</HBox>
+
+				<!-- Task 2 -->
+				<HBox alignment="CENTER_LEFT" spacing="15"
+					styleClass="task-item">
+					<Label styleClass="task-status-icon" text="○" />
+					<VBox spacing="5" HBox.hgrow="ALWAYS">
+						<HBox alignment="CENTER_LEFT" spacing="10">
+							<Label styleClass="task-title" text="Lập kế hoạch dự án Q2" />
+							<Label styleClass="status-tag, status-not-started"
+								text="Chưa bắt đầu" />
+						</HBox>
+						<Label styleClass="task-description"
+							text="Xây dựng roadmap và phân bổ nguồn lực cho quý 2"
+							wrapText="true" />
+						<HBox spacing="20">
+							<HBox alignment="CENTER_LEFT" spacing="5">
+								<Label styleClass="task-icon" text="👤" />
+								<Label styleClass="task-detail" text="Trần Thị B" />
+							</HBox>
+							<HBox alignment="CENTER_LEFT" spacing="5">
+								<Label styleClass="task-icon" text="🗓" />
+								<Label styleClass="task-detail" text="30/1/2025" />
+							</HBox>
+							<HBox alignment="CENTER_LEFT" spacing="5">
+							</HBox>
+							<HBox alignment="CENTER_LEFT" spacing="5">
+								<Label styleClass="task-icon" text="💬" />
+								<Label styleClass="task-detail" text="1 bình luận" />
+							</HBox>
+						</HBox>
+					</VBox>
+					<HBox alignment="CENTER_RIGHT" spacing="10">
+						<Button onAction="#viewTask" styleClass="action-button">
+							<graphic>
+								<Label styleClass="action-icon" text="👁" />
+							</graphic>
+						</Button>
+						<Button onAction="#editTask" styleClass="action-button">
+							<graphic>
+								<Label styleClass="action-icon" text="✏" />
+							</graphic>
+						</Button>
+						<Button onAction="#deleteTask"
+							styleClass="action-button, delete-button">
+							<graphic>
+								<Label styleClass="action-icon" text="🗑" />
+							</graphic>
+						</Button>
+					</HBox>
+				</HBox>
+
+				<!-- Task 3 -->
+				<HBox alignment="CENTER_LEFT" spacing="15"
+					styleClass="task-item">
+					<Label styleClass="task-status-icon" text="○" />
+					<VBox spacing="5" HBox.hgrow="ALWAYS">
+						<HBox alignment="CENTER_LEFT" spacing="10">
+							<Label styleClass="task-title" text="Cập nhật tài liệu API" />
+							<Label styleClass="status-tag, status-not-started"
+								text="Chưa bắt đầu" />
+						</HBox>
+						<Label styleClass="task-description"
+							text="Hoàn thiện documentation cho các endpoint mới"
+							wrapText="true" />
+						<HBox spacing="20">
+							<HBox alignment="CENTER_LEFT" spacing="5">
+								<Label styleClass="task-icon" text="👤" />
+								<Label styleClass="task-detail" text="Lê Văn C" />
+							</HBox>
+							<HBox alignment="CENTER_LEFT" spacing="5">
+								<Label styleClass="task-icon" text="🗓" />
+								<Label styleClass="task-detail" text="5/2/2025" />
+							</HBox>
+							<HBox alignment="CENTER_LEFT" spacing="5">
+							</HBox>
+							<HBox alignment="CENTER_LEFT" spacing="5">
+								<Label styleClass="task-icon" text="💬" />
+								<Label styleClass="task-detail" text="0 bình luận" />
+							</HBox>
+						</HBox>
+					</VBox>
+					<HBox alignment="CENTER_RIGHT" spacing="10">
+						<Button onAction="#viewTask" styleClass="action-button">
+							<graphic>
+								<Label styleClass="action-icon" text="👁" />
+							</graphic>
+						</Button>
+						<Button onAction="#editTask" styleClass="action-button">
+							<graphic>
+								<Label styleClass="action-icon" text="✏" />
+							</graphic>
+						</Button>
+						<Button onAction="#deleteTask"
+							styleClass="action-button, delete-button">
+							<graphic>
+								<Label styleClass="action-icon" text="🗑" />
+							</graphic>
+						</Button>
+					</HBox>
+				</HBox>
+
+				<!-- Task 4 -->
+				<HBox alignment="CENTER_LEFT" spacing="15"
+					styleClass="task-item">
+					<Label styleClass="task-status-icon" text="✔" />
+					<VBox spacing="5" HBox.hgrow="ALWAYS">
+						<HBox alignment="CENTER_LEFT" spacing="10">
+							<Label styleClass="task-title"
+								text="Tối ưu hiệu suất database" />
+							<Label styleClass="status-tag, status-completed"
+								text="Hoàn thành" />
+						</HBox>
+						<Label styleClass="task-description"
+							text="Cải thiện performance các query chậm" wrapText="true" />
+					</VBox>
+					<HBox alignment="CENTER_RIGHT" spacing="10">
+						<Button onAction="#viewTask" styleClass="action-button">
+							<graphic>
+								<Label styleClass="action-icon" text="👁" />
+							</graphic>
+						</Button>
+						<Button onAction="#editTask" styleClass="action-button">
+							<graphic>
+								<Label styleClass="action-icon" text="✏" />
+							</graphic>
+						</Button>
+						<Button onAction="#deleteTask"
+							styleClass="action-button, delete-button">
+							<graphic>
+								<Label styleClass="action-icon" text="🗑" />
+							</graphic>
+						</Button>
+					</HBox>
+				</HBox>
+			</VBox>
+		</VBox>
+	</center>
+</BorderPane>

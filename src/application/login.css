@@ -1,0 +1,100 @@
+/* WorkTracker Login Page Styles */
+
+.login-root {
+    -fx-padding: 32 16 24 16;
+    -fx-background-color: #dfe3e0; /* nền xám nhạt giống thiết kế */
+}
+
+.brand-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: 800;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 12px;
+}
+
+.login-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 8, 0, 0, 0);
+    -fx-padding: 16;
+}
+
+/* (không dùng layout chia cột ở phiên bản cũ) */
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #374151;
+    -fx-font-weight: 600;
+}
+
+.input {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e7eb;
+    -fx-padding: 12 14;
+    -fx-font-size: 14px;
+}
+
+.input:focused {
+    -fx-border-color: #111827;
+}
+
+.primary-btn {
+    -fx-background-color: #111827;
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #000000;
+}
+
+.muted {
+    -fx-text-fill: #9ca3af;
+}
+
+.right-link {
+    -fx-alignment: center-right;
+}
+
+.login-btn {
+    -fx-background-color: #1D4ED8;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-background-radius: 6;
+    -fx-padding: 10 14;
+}
+
+.login-btn:hover { -fx-background-color: #1E40AF; }
+
+.muted-link { -fx-text-fill: #6b7280; }
+
+.oauth-btn {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e7eb;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 10 14;
+}
+
+.oauth-btn.google {
+    -fx-graphic-text-gap: 8;
+}
+
+.oauth-btn.facebook {
+    -fx-graphic-text-gap: 8;
+}
+
+.footer-muted {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 12px;
+}
+
+

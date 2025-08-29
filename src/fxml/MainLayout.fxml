@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="main-container" xmlns="http://javafx.com/javafx/8.0.202" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.MainController">
+    
+    <!-- Left Sidebar -->
+    <left>
+        <VBox prefWidth="250" spacing="20" styleClass="sidebar">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            
+            <!-- Logo and Title -->
+            <VBox alignment="TOP_LEFT" spacing="5">
+                <Label styleClass="logo-title" text="WorkTracker" />
+                <Label styleClass="logo-subtitle" text="Hệ thống theo dõi tiến độ" />
+            </VBox>
+            
+            <!-- Navigation Menu -->
+            <VBox alignment="TOP_LEFT" spacing="10">
+                <Button fx:id="btnHome" alignment="BASELINE_LEFT" onAction="#loadHome" prefHeight="26.0" prefWidth="282.0" styleClass="nav-button, nav-active" text="Trang chủ">
+                    <graphic>
+                        <Label styleClass="nav-icon" text="🏠" />
+                    </graphic>
+                </Button>
+                <Button fx:id="btnTasks" alignment="BASELINE_LEFT" onAction="#loadTasks" prefHeight="26.0" prefWidth="314.0" styleClass="nav-button" text="Công việc">
+                    <graphic>
+                        <Label styleClass="nav-icon" text="☑" />
+                    </graphic>
+                </Button>
+				<Button fx:id="btnNotifications" alignment="BASELINE_LEFT" onAction="#loadNotifications" prefHeight="26.0" prefWidth="347.0" styleClass="nav-button" text="Thông báo">
+                    <graphic>
+                        <Label styleClass="nav-icon" text="🔔" />
+                    </graphic>
+                </Button>
+                <Button fx:id="btnReports" alignment="BASELINE_LEFT" onAction="#loadReports" prefHeight="26.0" prefWidth="306.0" styleClass="nav-button" text="Báo cáo">
+                    <graphic>
+                        <Label styleClass="nav-icon" text="�" />
+                    </graphic>
+                </Button>
+                <Button fx:id="btnTeam" alignment="BASELINE_LEFT" onAction="#loadTeam" prefHeight="26.0" prefWidth="365.0" styleClass="nav-button" text="Nhóm làm việc">
+                    <graphic>
+                        <Label styleClass="nav-icon" text="👥" />
+                    </graphic>
+                </Button>
+                <Button fx:id="btnCalendar" alignment="BASELINE_LEFT" onAction="#loadCalendar" prefHeight="26.0" prefWidth="288.0" styleClass="nav-button" text="Lịch làm việc">
+                    <graphic>
+                        <Label styleClass="nav-icon" text="📅" />
+                    </graphic>
+                </Button>
+                <Button fx:id="btnSettings" alignment="BASELINE_LEFT" onAction="#loadSettings" prefHeight="26.0" prefWidth="256.0" styleClass="nav-button" text="Cài đặt">
+                    <graphic>
+                        <Label styleClass="nav-icon" text="⚙" />
+                    </graphic>
+                </Button>
+            </VBox>
+            
+            <!-- User info at bottom -->
+            <Region VBox.vgrow="ALWAYS" />
+            <HBox alignment="CENTER_LEFT" spacing="10" styleClass="user-info">
+                <Label styleClass="user-avatar" text="👤" />
+                <VBox spacing="2">
+                    <Label styleClass="user-name" text="Nguyễn Văn A" />
+                    <Label styleClass="user-role" text="Quản lý dự án" />
+                </VBox>
+            </HBox>
+        </VBox>
+    </left>
+    
+    <!-- Main Content Area -->
+    <center>
+        <VBox fx:id="contentArea" spacing="20" styleClass="main-content">
+            <padding>
+                <Insets bottom="30" left="30" right="30" top="30" />
+            </padding>
+            <!-- Nội dung động sẽ được load vào đây -->
+        </VBox>
+    </center>
+</BorderPane>

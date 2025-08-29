@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.paint.Color?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.TasksController" styleClass="task-detail-dialog">
+    
+    <center>
+        <VBox spacing="20" styleClass="dialog-content">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <!-- Close Button -->
+            <HBox alignment="CENTER_RIGHT">
+                <Button text="✕" styleClass="close-button" onAction="#closeDialog"/>
+            </HBox>
+            
+            <!-- Tab Navigation -->
+            <HBox spacing="0" styleClass="tab-navigation">
+                <Button text="Chi tiết" styleClass="tab-button, tab-active" onAction="#showDetails"/>
+                <Button text="Bình luận (2)" styleClass="tab-button" onAction="#showComments"/>
+            </HBox>
+            
+            <!-- Tab Content -->
+            <StackPane styleClass="tab-content">
+                <!-- Details Tab -->
+                <VBox fx:id="detailsTab" spacing="15" styleClass="tab-pane">
+                    <VBox spacing="10">
+                        <Label text="Tiêu đề" styleClass="field-label"/>
+                        <TextField text="Sửa lỗi bảo mật hệ thống" styleClass="input-field" editable="false"/>
+                    </VBox>
+                    
+                    <VBox spacing="10">
+                        <Label text="Người thực hiện" styleClass="field-label"/>
+                        <TextField text="Nguyễn Văn A" styleClass="input-field" editable="false"/>
+                    </VBox>
+                    
+                    <VBox spacing="10">
+                        <Label text="Mô tả" styleClass="field-label"/>
+                        <TextArea text="Khắc phục lỗ hổng bảo mật được phát hiện trong module đăng nhập" 
+                                 styleClass="textarea-field" editable="false" wrapText="true" prefRowCount="3"/>
+                    </VBox>
+                    
+                    <HBox spacing="20">
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <Label text="Trạng thái" styleClass="field-label"/>
+                            <ComboBox value="Đang thực hiện" styleClass="dropdown-field" disable="true"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <VBox spacing="10">
+                        <Label text="Hạn hoàn thành" styleClass="field-label"/>
+                        <TextField text="15/01/2025" styleClass="input-field" editable="false"/>
+                    </VBox>
+                </VBox>
+                
+                <!-- Comments Tab -->
+                <VBox fx:id="commentsTab" spacing="15" styleClass="tab-pane" visible="false">
+                    <!-- Comment 1 -->
+                    <VBox styleClass="comment-item" spacing="10">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="TTB" styleClass="user-avatar-small"/>
+                            <VBox spacing="2">
+                                <Label text="Trần Thị B" styleClass="comment-author"/>
+                                <Label text="10/1/2025" styleClass="comment-date"/>
+                            </VBox>
+                        </HBox>
+                        <Label text="Tôi đã kiểm tra và phát hiện thêm một số vấn đề bảo mật khác. Cần review kỹ hơn." 
+                               styleClass="comment-text" wrapText="true"/>
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Button text="👍 1" styleClass="reaction-button"/>
+                            <Button text="❤️ 2" styleClass="reaction-button"/>
+                            <Button text="😊" styleClass="reaction-button"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Trả lời" styleClass="reply-button"/>
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- Comment 2 (Reply) -->
+                    <VBox styleClass="comment-item, comment-reply" spacing="10">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="NVA" styleClass="user-avatar-small"/>
+                            <VBox spacing="2">
+                                <Label text="Nguyễn Văn A" styleClass="comment-author"/>
+                                <Label text="10/1/2025" styleClass="comment-date"/>
+                            </VBox>
+                        </HBox>
+                        <Label text="Cảm ơn feedback! Tôi sẽ bổ sung thêm các test case cho những vấn đề này." 
+                               styleClass="comment-text" wrapText="true"/>
+                        <HBox spacing="15" alignment="CENTER_LEFT">
+                            <Button text="👍 1" styleClass="reaction-button"/>
+                            <Button text="😊" styleClass="reaction-button"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Trả lời" styleClass="reply-button"/>
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- New Comment Input -->
+                    <VBox styleClass="new-comment" spacing="10">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="U" styleClass="user-avatar-small"/>
+                            <TextArea promptText="Viết bình luận..." styleClass="comment-input" 
+                                     wrapText="true" prefRowCount="2"/>
+                        </HBox>
+                        <HBox alignment="CENTER_RIGHT">
+                            <Button text="Gửi bình luận" styleClass="send-comment-button" disable="true"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </StackPane>
+            
+            <!-- Action Buttons -->
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Đóng" styleClass="cancel-button" onAction="#closeDialog"/>
+                <Button text="Chỉnh sửa" styleClass="edit-button" onAction="#editTask">
+                    <graphic>
+                        <Label text="✏" styleClass="button-icon"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane> 

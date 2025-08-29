@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="add-task-dialog" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.TasksController">
+    
+    <center>
+        <VBox spacing="20" styleClass="dialog-content">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            
+            <!-- Header -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label styleClass="dialog-title" text="Thêm công việc mới" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#closeDialog" styleClass="close-button" text="✕" />
+            </HBox>
+            
+            <!-- Form Fields -->
+            <VBox spacing="15">
+                <VBox spacing="5">
+                    <Label styleClass="field-label" text="Tên công việc *" />
+                    <TextField promptText="Nhập tên công việc..." styleClass="form-field" />
+                </VBox>
+                
+                <VBox spacing="5">
+                    <Label styleClass="field-label" text="Mô tả" />
+                    <TextArea prefRowCount="3" promptText="Nhập mô tả công việc..." styleClass="form-field" wrapText="true" />
+                </VBox>
+                
+                <HBox spacing="15">
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label styleClass="field-label" text="Độ ưu tiên" />
+                        <ComboBox promptText="Chọn độ ưu tiên" styleClass="form-field">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="quan trọng - cấp thiết" />
+                                    <String fx:value="quan trọng - không cấp thiết" />
+                                    <String fx:value="không quan trọng - cấp thiết" />
+                                    <String fx:value="Không quan trọng và không cấp thiết" />
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </VBox>
+                    
+                    <VBox spacing="5" HBox.hgrow="ALWAYS">
+                        <Label styleClass="field-label" text="Trạng thái" />
+                        <ComboBox promptText="Chọn trạng thái" styleClass="form-field">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Quá hạn" />
+                                    <String fx:value="Hoàn thành" />
+                                    <String fx:value="Đang làm" />
+                                    <String fx:value="Chưa bắt đầu" />
+                                    <String fx:value="Chờ" />
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                    </VBox>
+                </HBox>
+                
+                <HBox spacing="15">
+               <VBox prefHeight="48.0" prefWidth="206.0" spacing="5">
+                  <children>
+                     <Label styleClass="field-label" text="Ngày bắt đầu" />
+                     <DatePicker styleClass="form-field" />
+                  </children>
+               </VBox>
+                    
+                          <VBox prefHeight="48.0" prefWidth="0.0" spacing="5" HBox.hgrow="ALWAYS">
+                        <Label styleClass="field-label" text="Ngày kết thúc" />
+                        <DatePicker styleClass="form-field" />
+                    </VBox>
+                </HBox>
+            <VBox prefHeight="48.0" prefWidth="0.0" spacing="5">
+               <children>
+                  <Label styleClass="field-label" text="Người thực hiện" />
+                  <TextField promptText="Nhập tên người thực hiện..." styleClass="form-field" />
+               </children>
+            </VBox>
+            </VBox>
+            
+            <!-- Action Buttons -->
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <Button onAction="#closeDialog" styleClass="cancel-button" text="Hủy" />
+                <Button onAction="#saveTask" styleClass="save-button" text="Thêm công việc" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

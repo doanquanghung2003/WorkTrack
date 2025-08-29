@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="root" styleClass="root"
+	stylesheets="@../application/calendar.css"
+	xmlns="http://javafx.com/javafx/8.0.202"
+	xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="controllers.CalendarController">
+	<children>
+		<VBox styleClass="calendar-card" VBox.vgrow="ALWAYS">
+			<children>
+				<!-- Header Block -->
+				<HBox HBox.hgrow="ALWAYS">
+					<children>
+						<VBox styleClass="header-section" HBox.hgrow="ALWAYS">
+							<children>
+								<HBox styleClass="month-navigation">
+									<children>
+										<!-- Bỏ nhãn tháng/năm -->
+										<Button fx:id="prevButton" onAction="#previousMonth" styleClass="nav-button, nav-arrow" text="&lt;" />
+										<DatePicker fx:id="datePicker" onAction="#onDatePicked" />
+										<Button fx:id="nextButton" onAction="#nextMonth" styleClass="nav-button, nav-arrow" text=">" />
+										<Button fx:id="toggleViewButton" onAction="#toggleViewMode" styleClass="nav-button" text="Dạng tháng" />
+										<Region HBox.hgrow="ALWAYS" />
+										<VBox alignment="TOP_RIGHT">
+											<children>
+												<Button fx:id="addEventButton" onAction="#addEvent" styleClass="add-event-button" text="Thêm công việc" />
+											</children>
+										</VBox>
+									</children>
+								</HBox>
+							</children>
+						</VBox>
+					</children>
+				</HBox>
+
+				<!-- Content Block -->
+				<HBox VBox.vgrow="ALWAYS">
+					<children>
+						<VBox styleClass="timeline-container" HBox.hgrow="ALWAYS">
+							<children>
+								<!-- Timeline Header -->
+								<VBox styleClass="timeline-days-header" />
+								<!-- Timeline Content (Block) -->
+								<VBox fx:id="timelineBlock" VBox.vgrow="ALWAYS">
+									<children>
+                                        <ScrollPane fx:id="timelineScroll" fitToWidth="true" fitToHeight="false" vbarPolicy="AS_NEEDED" hbarPolicy="ALWAYS" prefWidth="1358.0" styleClass="timeline-scroll" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+											<content>
+												<StackPane fx:id="contentWrapper">
+													<children>
+														<!-- Nền sọc ở dưới cùng -->
+														<Pane fx:id="backgroundPane" mouseTransparent="true" pickOnBounds="false" />
+														<!-- Nội dung timeline -->
+														<VBox fx:id="timelineContent" styleClass="timeline-content" />
+														<!-- Lớp trên cùng cho đường hôm nay -->
+														<Pane fx:id="overlayPane" mouseTransparent="true" pickOnBounds="false" />
+													</children>
+												</StackPane>
+											</content>
+										</ScrollPane>
+									</children>
+								</VBox>
+
+								<!-- Month Grid Content (Block) -->
+								<VBox fx:id="monthBlock" visible="false" managed="false" VBox.vgrow="ALWAYS">
+									<children>
+										<ScrollPane fitToWidth="true" fitToHeight="false" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+											<content>
+                                        <GridPane fx:id="monthGrid" hgap="5" vgap="5" />
+											</content>
+										</ScrollPane>
+									</children>
+								</VBox>
+							</children>
+						</VBox>
+					</children>
+				</HBox>
+
+				<!-- Legend inside calendar card (bottom-right) -->
+				<HBox alignment="CENTER_RIGHT">
+					<children>
+						<Region HBox.hgrow="ALWAYS" />
+						<HBox styleClass="status-legend" alignment="CENTER_RIGHT">
+							<children>
+								<Label styleClass="status-item, status-overdue" text="🔴 Quá hạn" />
+								<Label styleClass="status-item, status-done" text="✅ Hoàn thành" />
+								<Label styleClass="status-item, status-inprogress" text="🔵 Đang làm" />
+								<Label styleClass="status-item, status-notstarted" text="⚪ Chưa bắt đầu" />
+								<Label styleClass="status-item, status-waiting" text="🟡 Chờ" />
+							</children>
+						</HBox>
+					</children>
+				</HBox>
+			</children>
+		</VBox>
+	</children>
+</VBox>
